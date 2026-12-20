@@ -1,0 +1,34 @@
+{
+  "geode": "5.0.0",
+  "gd": { "win": "*" },
+  "id": "tunombre.smooth-frames",
+  "name": "Smooth Frames",
+  "version": "v1.0.1",
+  "developer": "tunombre",
+  "description": "Más fotogramas y movimiento más suave interpolando entre ticks de física.",
+  "repository": "https://github.com/tunombre/smooth-frames",
+  "settings": {
+    "enabled": {
+      "type": "bool",
+      "name": "Activado",
+      "description": "Activa la interpolación de fotogramas.",
+      "default": true
+    },
+    "target-fps": {
+      "type": "int",
+      "name": "FPS objetivo",
+      "description": "FPS a los que se renderiza. Para notar mejora, tu monitor debe tener un refresco igual o mayor.",
+      "default": 120,
+      "min": 60,
+      "max": 480
+    },
+    "physics-tps": {
+      "type": "int",
+      "name": "TPS de física",
+      "description": "Ticks de física por segundo. No lo cambies si no sabes lo que haces.",
+      "default": 240,
+      "min": 60,
+      "max": 480
+    }
+  }
+}
