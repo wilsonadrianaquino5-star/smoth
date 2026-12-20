@@ -1,0 +1,56 @@
+name: Build Windows
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    name: Windows
+    runs-on: windows-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Revisar y arreglar estructura
+        shell: bash
+        run: |
+          echo "=== Archivos en la raíz ==="
+          ls -la
+          if [ ! -f CMakeLists.txt ]; then
+            f=$(find . -maxdepth 3 -name CMakeLists.txt -not -path "./.git/*" | head -n1)
+            if [ -n "$f" ]; then
+              d=$(dirname "$f")
+              echo "CMakeLists.txt estaba en $d, copiando a la raíz"
+              shopt -s dotglob
+              cp -r "$d"/* .
+            else
+              echo "ERROR: no hay ningún CMakeLists.txt en el repositorio."
+              exit 1
+            fi
+          fi
+
+      # Sin 'bindings' ni 'bindings-ref': se usan los bindings que
+      # corresponden a la versión del SDK (evita desajustes con main).
+      - name: Build the mod
+        uses: geode-sdk/build-geode-mod@main
+        with:
+          sdk: latest
+          combine: true
+
+  package:
+    name: Package builds
+    runs-on: ubuntu-latest
+    needs: ["build"]
+
+    steps:
+      - uses: geode-sdk/build-geode-mod/combine@main
+        id: build
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Build Output
+          path: ${{ steps.build.outputs.build-output }}
