@@ -1,9 +1,9 @@
 {
-  "geode": "6.0.0",
+  "geode": "6.1.0",
   "gd": { "win": "2.2091" },
   "id": "tunombre.smooth-frames",
   "name": "Smooth Frames",
-  "version": "v1.0.2",
+  "version": "v1.0.3",
   "developer": "tunombre",
   "description": "Más fotogramas y movimiento más suave interpolando entre ticks de física.",
   "repository": "https://github.com/tunombre/smooth-frames",
